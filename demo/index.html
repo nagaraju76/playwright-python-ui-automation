@@ -1,0 +1,11 @@
+<!doctype html><title>Demo Checkout</title>
+<h1>Demo Checkout</h1>
+<label>Item price <input id=price type=number value=499></label>
+<label>Qty <input id=qty type=number value=2></label>
+<label>Coupon <input id=coupon placeholder='SAVE10'></label>
+<button id=apply>Apply</button><p id=total></p><p id=error role=alert></p>
+<label>Email <input id=email></label><button id=pay>Pay</button><p id=paystatus></p>
+<script>
+apply.onclick=()=>{let p=+price.value,q=+qty.value;if(p<=0||q<=0){error.textContent='Price and quantity must be positive';total.textContent='';return}error.textContent='';let t=p*q;if(coupon.value==='SAVE10')t*=0.9;total.textContent='Total: ₹'+t.toFixed(2)};
+pay.onclick=()=>{document.getElementById("paystatus").textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)?'Payment successful':'Enter a valid email'};
+</script>
